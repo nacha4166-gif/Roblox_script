@@ -30,7 +30,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/nacha4166-gif/sniper-
 
 File: [`adoptme/freedom-adoptme.lua`](adoptme/freedom-adoptme.lua)
 
-RightShift opens and closes the panel.
+RightShift opens and closes the panel. The **Discord** button in the title bar copies the invite and opens it in the browser — it works from the collapsed panel too.
 
 ---
 

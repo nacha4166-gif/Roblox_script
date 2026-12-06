@@ -26,6 +26,18 @@ local VirtualUser = game:GetService("VirtualUser")
 
 local LP = Players.LocalPlayer
 
+-- Invite du serveur. Le meme lien est sur le panneau : il est copie et ouvert
+-- en un clic, donc personne ne tape une URL a la main.
+local DISCORD = "https://discord.gg/6AdUn2cvvq"
+
+local function openDiscord()
+    if type(setclipboard) == "function" then
+        pcall(setclipboard, DISCORD)
+    end
+    local hs = game:GetService("GuiService")
+    pcall(function() hs:OpenBrowserWindow(DISCORD) end)
+end
+
 -- ------------------------------------------------------------------
 -- ETAT
 -- ------------------------------------------------------------------
@@ -375,6 +387,9 @@ end)
 -- ------------------------------------------------------------------
 -- INTERFACE
 -- ------------------------------------------------------------------
+-- Declare avant l'interface : le bouton Discord de la barre de titre ecrit dedans.
+local status
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "freedom_adoptme"
 gui.ResetOnSpawn = false
@@ -403,13 +418,31 @@ local bc = Instance.new("UICorner"); bc.CornerRadius = UDim.new(0, 10); bc.Paren
 local title = Instance.new("TextLabel")
 title.BackgroundTransparency = 1
 title.Position = UDim2.fromOffset(12, 0)
-title.Size = UDim2.new(1, -24, 1, 0)
+title.Size = UDim2.new(1, -104, 1, 0)
 title.Font = Enum.Font.GothamBold
 title.Text = "Freedom  |  Adopt Me"
 title.TextColor3 = Color3.fromRGB(235, 238, 244)
 title.TextSize = 14
 title.TextXAlignment = Enum.TextXAlignment.Left
 title.Parent = bar
+
+-- Bouton Discord dans la barre de titre : toujours visible, meme replie.
+local discordBtn = Instance.new("TextButton")
+discordBtn.AnchorPoint = Vector2.new(1, 0.5)
+discordBtn.Position = UDim2.new(1, -8, 0.5, 0)
+discordBtn.Size = UDim2.fromOffset(84, 22)
+discordBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+discordBtn.BorderSizePixel = 0
+discordBtn.Font = Enum.Font.GothamBold
+discordBtn.Text = "Discord"
+discordBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+discordBtn.TextSize = 12
+discordBtn.Parent = bar
+local dbc = Instance.new("UICorner"); dbc.CornerRadius = UDim.new(0, 6); dbc.Parent = discordBtn
+discordBtn.MouseButton1Click:Connect(function()
+    openDiscord()
+    status.Text = "Discord copie et ouvert"
+end)
 
 local body = Instance.new("ScrollingFrame")
 body.Position = UDim2.fromOffset(0, 34)
@@ -431,7 +464,7 @@ up.PaddingLeft = UDim.new(0, 10)
 up.PaddingRight = UDim.new(0, 10)
 up.Parent = body
 
-local status = Instance.new("TextLabel")
+status = Instance.new("TextLabel")
 status.BackgroundTransparency = 1
 status.Position = UDim2.new(0, 0, 1, -30)
 status.Size = UDim2.new(1, 0, 0, 26)
@@ -600,6 +633,21 @@ for _, d in ipairs(DEST) do
         if hit then tp(hit.pos); st.last = "tp " .. d[1] else st.last = d[1] .. " introuvable" end
     end)
 end
+
+section("liens")
+button("Serveur Discord  —  discord.gg/6AdUn2cvvq", function()
+    openDiscord()
+    st.last = "discord ouvert"
+    status.Text = "Discord copie et ouvert"
+end)
+button("Copier le lien Discord", function()
+    if type(setclipboard) == "function" then
+        pcall(setclipboard, DISCORD)
+        status.Text = "lien copie : " .. DISCORD
+    else
+        status.Text = DISCORD
+    end
+end)
 
 UIS.InputBegan:Connect(function(i, gp)
     if gp then return end
